@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Dloizides.CommandLogging;
 
@@ -43,6 +44,7 @@ public static class SensitivePropertyNames
     /// to be called once at startup. No-op for null/whitespace input.
     /// </summary>
     /// <param name="fragment">A lower-case name fragment, e.g. "ssn".</param>
+    [SuppressMessage("Dloizides.Patterns", "DLZ0009", Justification = "Startup registry of sensitive-name fragments, not a cache.")]
     public static void AddFragment(string fragment)
     {
         if (!string.IsNullOrWhiteSpace(fragment))
